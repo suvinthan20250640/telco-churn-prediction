@@ -1,5 +1,20 @@
+# Virtual environments
 .venv/
-data/raw/
+venv/
+env/
+
+# IDE files
 .idea/
+
+# Python cache files
 __pycache__/
 *.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset files
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
