@@ -21,3 +21,28 @@ def load_data(path):
 
     return df
 
+def clean_data(df):
+    # Work on copy so the raw data is never changed
+    df = df.copy()
+
+    #Check for duplicate rows and remove them if there are any
+    print("Duplicate rows:", df.duplicated().sum())
+    df = df.drop_duplicates()
+
+    #CustomerID is only an ID number, it does not help to predict churn
+    df = df.drop(columns=["customerID"])
+
+    #TotalCharges is read as text because 11 rows contain a balank space
+    #errors="coerce" turns those blanks into NaN
+    df["TotalCharges"] = pd.to_numeric(df["Totalcharges"], errors="coerce")
+
+    # Find the rows where TotalCharges is missing, and the customers who just joined (tenure = 0)
+    missing_total = df["TotalCharges"].isna()
+    new_customers = df["tenure"] == 0
+    print("Rows with missing TotalCharges:", missing_total.sum())
+    print("Missing TotalCharges rows with tenure = 0:", (missing_total & new_customers).sum())
+
+    # A new customer has not paid anything yet, so TotalCharges = 0 is correct for them
+    df.loc[missing_total & new_customers, "TotalCharges"] = 0
+
+
