@@ -9,7 +9,7 @@ NUMERIC_COLUMNS = ["tenure", "monthlyCharges", "TotalCharges"]
 
 def split_data(df):
     # X = input features. y = target (Churn)
-    x = df.drop(columns=["Churn"])
+    X = df.drop(columns=["Churn"])
     y = df["Churn"]
 
     # Spilit the data into 80% training and 20% testing
