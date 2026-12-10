@@ -35,7 +35,7 @@ def save_classification_reports(models, X_test, y_test, path):
                                             ["No churn", "Churn"]))
            file.write("\n")
 
-def plot_confusion_matrix(models, X_test,y_test, path):
+def plot_confusion_matrices(models, X_test,y_test, path):
     # One confusion matrix for each model, side by side for all three models
     fig, axes = plt.subplots(1,3, figsize=(15, 4))
     for ax, (name, model) in zip(axes, models.item()):
@@ -47,7 +47,7 @@ def plot_confusion_matrix(models, X_test,y_test, path):
     plt.savefig(path)
     plt.close()
 
-def plot_roc_curve(models, x_test, y_test, path):
+def plot_roc_curves(models, x_test, y_test, path):
     # ROC curves of all models in one graphs
     fig, ax = plt.subplots(figsize=(6, 5))
     for name, model in models.items():
@@ -58,3 +58,32 @@ def plot_roc_curve(models, x_test, y_test, path):
     plt.tight_layout()
     plt.savefig(path)
     plt.close()
+
+def plot_metric_comparision(results, path):
+    # Bar chart that compares the metrics of the tuned models
+    metrics = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
+    results.set_index("Model")[metrics].plot(kind="bar", figsize=(9,5))
+    plt.title("Tuned Model comparision on Test Data")
+    plt.ylabel("Score")
+    plt.ylim(0,1)
+    plt.xticks(rotation=0)
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
+
+def plot_feature_importance(tuned_forest, path):
+    # Show the 10 most important features of the Random Forest
+    best_pipeline = tuned_forest.best_estimator_
+    feature_names = best_pipeline.named_steps["prep"].get_feature_names_out()
+    importances = best_pipeline.named_steps["model"].feature_importances_
+
+    importance_table = pd.Series(importances, index=feature_names).sort_values(ascending=False).head(10)
+
+    importance_table.sort_values().plot(kind="barh", figsize=(8,5))
+    plt.title("Top 10 Important Features (Random Forest)")
+    plt.xlabel("Importance")
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
+
+
