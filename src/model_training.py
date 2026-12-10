@@ -57,14 +57,14 @@ def tune_models(X_train, y_train):
     # Only training data is used for tuning
     # F1 score is used because the churn data is imbalanced
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
-    models = train_default_models(X_train, y_train)
+    models = build_models(X_train)
     tuned_models = {}
 
     for name, model in models.items():
         print("Tuning", name, "...")
         search = GridSearchCV(model, PARAM_GRIDS[name], cv=cv, scoring="f1", n_jobs=-1)
         search.fit(X_train, y_train)
-        print("  Best setting:", search.best_params_)
+        print("  Best settings:", search.best_params_)
         print("  Best cross-validation F1:", round(search.best_score_, 4))
         tuned_models[name] = search
 
