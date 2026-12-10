@@ -6,7 +6,7 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score,
                              f1_score, roc_auc_score, classification_report,
                              ConfusionMatrixDisplay, RocCurveDisplay)
 
-def evalucate_models(models, X_test, y_test, setting):
+def evaluate_models(models, X_test, y_test, setting):
     #Calculate the main metrics for every model on the test data
     rows = []
     for name, model in models.items():
@@ -59,7 +59,7 @@ def plot_roc_curves(models, x_test, y_test, path):
     plt.savefig(path)
     plt.close()
 
-def plot_metric_comparision(results, path):
+def plot_metric_comparison(results, path):
     # Bar chart that compares the metrics of the tuned models
     metrics = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
     results.set_index("Model")[metrics].plot(kind="bar", figsize=(9,5))
