@@ -26,7 +26,7 @@ def build_models(X_train):
     ])
     return {"KNN": knn, "Logistic Regression": logistic, "Random Forest": forest}
 
-# Hyperparameter values to try for each model ("model__" means a setting of the model step)
+# Setting to test for each model ("model__" refers to the model setting)
 PARAM_GRIDS = {
     "KNN" : {
         "model__n_neighbors": [3,5,7,9,11,15,21,31,41],
@@ -44,3 +44,30 @@ PARAM_GRIDS = {
         "model__class_weight": [None, "balanced"],
     },
 }
+
+def train_default_models(X_train, y_train):
+    # Setting 1: Train the models using their default setting (no tuning)
+    models = build_models(X_train)
+    for name, model in models.items():
+        model.fit(X_train, y_train)
+    return models
+
+def tune_models(X_train, y_train):
+    # Find the best model setting using 5- fold cross validation
+    # Only training data is used for tuning
+    # F1 score is used because the churn data is imbalanced
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    models = train_default_models(X_train, y_train)
+    tuned_models = {}
+
+    for name, model in models.items():
+        print("Tuning", name, "...")
+        search = GridSearchCV(model, PARAM_GRIDS[name], cv=cv, scoring="f1", n_jobs=-1)
+        search.fit(X_train, y_train)
+        print("  Best setting:", search.best_params_)
+        print("  Best cross-validation F1:", round(search.best_score_, 4))
+        tuned_models[name] = search
+
+    return tuned_models
+
+
