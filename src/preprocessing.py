@@ -5,7 +5,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 
 # These are the number columns. All the other feature columns are categories.
-NUMERIC_COLUMNS = ["tenure", "monthlyCharges", "TotalCharges"]
+NUMERIC_COLUMNS = ["tenure", "MonthlyCharges", "TotalCharges"]
 
 def split_data(df):
     # X = input features. y = target (Churn)
