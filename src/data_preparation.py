@@ -2,7 +2,7 @@
 
 import pandas as pd
 
-RAW_PATH = "data/raw/WA_Fn-Usec_-Telco-Customer-Churn.csv"
+RAW_PATH = "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv"
 CLEAN_PATH = "data/processed/telco_clean.csv"
 
 def load_data(path):
@@ -47,12 +47,12 @@ def clean_data(df):
     #stop if other TotalCharges values are still missing
     other_missing = df["TotalCharges"].isna()
     if other_missing.sum() > 0:
-        raise ValueError("TotalCharge is missing for " + str(other_missing.sum()) +
+        raise ValueError("TotalCharges is missing for " + str(other_missing.sum()) +
                          " customer(s) with tenure > 0. Please check the dataset." )
 
     #Convert SeniorCitizen and churn into consistent category values.
     df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes"})
-    df["Churn"] = df["Churn"].map({"No":0, "Yes":1})
+    df["Churn"] = df["Churn"].map({"No": 0, "Yes": 1})
 
     #check for any remaining missing values
     missing_counts = df.isna().sum()
