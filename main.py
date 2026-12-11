@@ -25,7 +25,7 @@ def main():
 
     # 2. spilit the data into training  and testing sets
     X_train, X_test, y_train, y_test = split_data(df)
-    print("Train size:", X_train.shape[0], " Test size:", X_test.shape([0]))
+    print("Train size:", X_train.shape[0], " Test size:", X_test.shape[0])
     print("Churn rate in train: %3f, in test: %.3f" %(y_train.mean(), y_test.mean()))
 
     # 3. Train the models with default settings
