@@ -38,7 +38,7 @@ def save_classification_reports(models, X_test, y_test, path):
 def plot_confusion_matrices(models, X_test,y_test, path):
     # One confusion matrix for each model, side by side for all three models
     fig, axes = plt.subplots(1,3, figsize=(15, 4))
-    for ax, (name, model) in zip(axes, models.item()):
+    for ax, (name, model) in zip(axes, models.items()):
         ConfusionMatrixDisplay.from_estimator(
             model, X_test, y_test, display_labels=["No churn", "Churn"], cmap="Blues", ax=ax
         )
