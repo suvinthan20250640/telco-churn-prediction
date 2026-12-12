@@ -86,4 +86,45 @@ def plot_feature_importance(tuned_forest, path):
     plt.savefig(path)
     plt.close()
 
+def plot_feature_importance(tuned_forest, path, csv_path):
+    # Show the 10 most important feature of the Random Forest and save the top 15 in a csv file
+    best_pipeline = tuned_forest.best_estimator_
+    feature_names = best_pipeline.named_steps["prep"].get_feature_names_out()
+    importances = best_pipeline.named_steps["model"].feature_importances_
+
+    all_importances = pd.Series(importances, index= feature_names).sort_values(ascending=False)
+    all_importances.head(15).round(4).to_csv(csv_path, header=["Importance"], index_label="Feature")
+
+    top10 = all_importances.head(10)
+    top10.sort_values().plot(kind="barh", figsize=(8,5))
+    plt.title("Top 10 Important Features (Random Forest)")
+    plt.xlabel("Importance")
+    plt.tight_layout()
+    plt.savefig(path)
+    plt.close()
+
+def check_fairness(model, X_test, y_test, columns, path):
+    # Compare the model results for different groups (for example Male and Female)
+    predictions = model.predict(X_test)
+    rows = []
+
+    for column in columns:
+        for group in sorted(X_test[column].unique()):
+            in_group = (X_test[column] == group).values
+            y_true = y_test[in_group]
+            y_pred = predictions[in_group]
+
+            rows.append({
+                "Attribute": column,
+                "Group": group,
+                "Customers": int(in_group.sum()),
+                "Actual churn rate": y_true.mean(),
+                "Predicted churn rate": y_pred.mean(),
+                "Recall": recall_score(y_true, y_pred),
+                "Precision": precision_score(y_true, y_pred),
+            })
+
+    fairness_table = pd.DataFrame(rows).round(3)
+    fairness_table.to_csv(path, index=False)
+    print(fairness_table.to_string(index=False))
 
