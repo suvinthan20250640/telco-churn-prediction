@@ -49,6 +49,11 @@ def main():
     # This helps us compare the models with a simple baseline
     print("\nBaseline accuracy (always predict No churn): %.4f" %(1 - y_test.mean()))
 
+    # Find the best tuned model using the F1 score (the same score we used for tuning)
+    best_row = tuned_results.loc[tuned_results["F1"].idxmax()]
+    print("Best tuned model (highest F1): %s (F1 = %.4f, ROC-AUC = %.4f)" %
+          (best_row["Model"], best_row["F1"], best_row["ROC-AUC"]))
+
     # 6. Save the model results and evaluation graphs
     all_results.to_csv("results/model_results.csv", index=False)
     save_classification_reports(tuned_models, X_test, y_test,
