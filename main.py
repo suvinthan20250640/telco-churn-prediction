@@ -9,7 +9,8 @@ from src.preprocessing import split_data
 from src.model_training import train_default_models, tune_models
 from src.model_evaluation import (evaluate_models, save_classification_reports,
                                   plot_confusion_matrices, plot_roc_curves,
-                                  plot_metric_comparison, plot_feature_importance)
+                                  plot_metric_comparison, plot_feature_importance,
+                                  check_fairness)
 
 def main():
     # Create the folders needed to save the result
@@ -54,6 +55,12 @@ def main():
     print("Best tuned model (highest F1): %s (F1 = %.4f, ROC-AUC = %.4f)" %
           (best_row["Model"], best_row["F1"], best_row["ROC-AUC"]))
 
+    # Find the best tuned model using F1 score (the same score we used for tuning)
+    best_row = tuned_results.loc[tuned_results["F1"].idmax()]
+    best_name = best_row["Model"]
+    print("Best tuned model (highest F1): %s (F1 = %.4f, ROC-AUC = %.4f)" %
+          (best_name, best_row["F1"], best_row["ROC-AUC"]))
+
     # 6. Save the model results and evaluation graphs
     all_results.to_csv("results/model_results.csv", index=False)
     save_classification_reports(tuned_models, X_test, y_test,
@@ -71,7 +78,13 @@ def main():
     plot_confusion_matrices(tuned_models, X_test, y_test, "graphs/confusion_matrices.png")
     plot_roc_curves(tuned_models, X_test, y_test, "graphs/roc_curves.png")
     plot_metric_comparison(tuned_results, "graphs/model_comparision.png")
-    plot_feature_importance(tuned_models["Random Forest"], "graphs/rf_feature_importance.png")
+    plot_feature_importance(tuned_models["Random Forest"], "graphs/rf_feature_importance.png",
+                            "results/rf_feature_importance.csv")
+
+    # 7. Fairness check: does the best model work quality well for different groups?
+    print("\nFairness check for", best_name, "(test data):")
+    check_fairness(tuned_models[best_name], X_test, y_test, ["gender", "SeniorCitizen"], "results/fairness_check.csv")
+
     print("\nResults saved in the results/ and graphs/ folders.")
 
 if __name__ == "__main__":
