@@ -15,7 +15,7 @@ def evaluate_models(models, X_test, y_test, setting):
 
         rows.append({
             "Model": name,
-            "setting": setting,
+            "Setting": setting,
             "Accuracy": accuracy_score(y_test, predictions),
             "Precision": precision_score(y_test, predictions),
             "Recall": recall_score(y_test, predictions),#

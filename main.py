@@ -18,7 +18,7 @@ def main():
 
     # 1. Load the dataset and clean the data
     df = load_data(RAW_PATH)
-    print("Raw data shapeL", df.shape)
+    print("Raw data shape", df.shape)
     df = clean_data(df)
     df.to_csv(CLEAN_PATH, index=False)
     print("Cleaned data saved to", CLEAN_PATH)
