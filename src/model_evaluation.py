@@ -71,21 +71,6 @@ def plot_metric_comparison(results, path):
     plt.savefig(path)
     plt.close()
 
-def plot_feature_importance(tuned_forest, path):
-    # Show the 10 most important features of the Random Forest
-    best_pipeline = tuned_forest.best_estimator_
-    feature_names = best_pipeline.named_steps["prep"].get_feature_names_out()
-    importances = best_pipeline.named_steps["model"].feature_importances_
-
-    importance_table = pd.Series(importances, index=feature_names).sort_values(ascending=False).head(10)
-
-    importance_table.sort_values().plot(kind="barh", figsize=(8,5))
-    plt.title("Top 10 Important Features (Random Forest)")
-    plt.xlabel("Importance")
-    plt.tight_layout()
-    plt.savefig(path)
-    plt.close()
-
 def plot_feature_importance(tuned_forest, path, csv_path):
     # Show the 10 most important feature of the Random Forest and save the top 15 in a csv file
     best_pipeline = tuned_forest.best_estimator_
@@ -97,6 +82,7 @@ def plot_feature_importance(tuned_forest, path, csv_path):
 
     top10 = all_importances.head(10)
     top10.sort_values().plot(kind="barh", figsize=(8,5))
+
     plt.title("Top 10 Important Features (Random Forest)")
     plt.xlabel("Importance")
     plt.tight_layout()

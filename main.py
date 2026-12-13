@@ -76,7 +76,7 @@ def main():
     plot_feature_importance(tuned_models["Random Forest"], "graphs/rf_feature_importance.png",
                             "results/rf_feature_importance.csv")
 
-    # 7. Fairness check: does the best model work quality well for different groups?
+    # 7. Fairness check: does the best model work  well for different groups?
     print("\nFairness check for", best_name, "(test data):")
     check_fairness(tuned_models[best_name], X_test, y_test, ["gender", "SeniorCitizen"], "results/fairness_check.csv")
 
