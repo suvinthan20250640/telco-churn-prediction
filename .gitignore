@@ -13,8 +13,3 @@ __pycache__/
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset files
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
