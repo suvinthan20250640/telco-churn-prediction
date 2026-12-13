@@ -27,12 +27,15 @@ def evaluate_models(models, X_test, y_test, setting):
 
 def save_classification_reports(models, X_test, y_test, path):
     # Save the full precision/recall report of each model in a text file.
-   with open(path, "w")as file:
+   with open(path, "w") as file:
        for name, model in models.items():
            predictions = model.predict(X_test)
            file.write(" ----- " + name + " -----\n" )
-           file.write(classification_report(y_test, predictions, target_names =
-                                            ["No churn", "Churn"]))
+           file.write(classification_report(
+               y_test,
+               predictions,
+               target_names = ["No churn", "Churn"]
+           ))
            file.write("\n")
 
 def plot_confusion_matrices(models, X_test,y_test, path):
@@ -47,11 +50,11 @@ def plot_confusion_matrices(models, X_test,y_test, path):
     plt.savefig(path)
     plt.close()
 
-def plot_roc_curves(models, x_test, y_test, path):
+def plot_roc_curves(models, X_test, y_test, path):
     # ROC curves of all models in one graphs
     fig, ax = plt.subplots(figsize=(6, 5))
     for name, model in models.items():
-        RocCurveDisplay.from_estimator(model, x_test, y_test, name=name, ax=ax)
+        RocCurveDisplay.from_estimator(model, X_test, y_test, name=name, ax=ax)
     ax.plot([0, 1], [0, 1], "k--", label="Random guess")
     ax.set_title("ROC Curves (Tuned Models)")
     ax.legend()
@@ -63,7 +66,7 @@ def plot_metric_comparison(results, path):
     # Bar chart that compares the metrics of the tuned models
     metrics = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
     results.set_index("Model")[metrics].plot(kind="bar", figsize=(9,5))
-    plt.title("Tuned Model comparision on Test Data")
+    plt.title("Tuned Model comparison on Test Data")
     plt.ylabel("Score")
     plt.ylim(0,1)
     plt.xticks(rotation=0)
