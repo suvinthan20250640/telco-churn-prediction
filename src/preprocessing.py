@@ -12,7 +12,7 @@ def split_data(df):
     X = df.drop(columns=["Churn"])
     y = df["Churn"]
 
-    # Spilit the data into 80% training and 20% testing
+    # Split the data into 80% training and 20% testing
     # stratify=y keeps the same churn percentage in both train and test.
     # random_state=42 gives the same split every time we run the code
     X_train, X_test, y_train, y_test = train_test_split(
@@ -32,7 +32,7 @@ def make_preprocessor(X, scale):
         number_step = "passthrough"
 
     # Convert categorical values into numerical values
-    # (handle_unknown="ignore") , Ignore n
+    # (handle_unknown="ignore") , avoids an error if a new category appears in the test data.
     preprocessor = ColumnTransformer([
         ("num", number_step, NUMERIC_COLUMNS),
         ("cat", OneHotEncoder(handle_unknown="ignore"), categorical_columns),

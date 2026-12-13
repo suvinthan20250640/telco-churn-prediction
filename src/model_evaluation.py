@@ -1,4 +1,4 @@
-# This file test the models on the test data and makes the result tables and graphs.
+# This file tests the models on the test data and makes the result tables and graphs.
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -7,7 +7,7 @@ from sklearn.metrics import (accuracy_score, precision_score, recall_score,
                              ConfusionMatrixDisplay, RocCurveDisplay)
 
 def evaluate_models(models, X_test, y_test, setting):
-    #Calculate the main metrics for every model on the test data
+    # Calculate the main metrics for every model on the test data
     rows = []
     for name, model in models.items():
         predictions = model.predict(X_test)
@@ -18,7 +18,7 @@ def evaluate_models(models, X_test, y_test, setting):
             "Setting": setting,
             "Accuracy": accuracy_score(y_test, predictions),
             "Precision": precision_score(y_test, predictions),
-            "Recall": recall_score(y_test, predictions),#
+            "Recall": recall_score(y_test, predictions),
             "F1": f1_score(y_test, predictions),
             "ROC-AUC": roc_auc_score(y_test, probabilities),
         })
@@ -27,20 +27,20 @@ def evaluate_models(models, X_test, y_test, setting):
 
 def save_classification_reports(models, X_test, y_test, path):
     # Save the full precision/recall report of each model in a text file.
-   with open(path, "w") as file:
-       for name, model in models.items():
-           predictions = model.predict(X_test)
-           file.write(" ----- " + name + " -----\n" )
-           file.write(classification_report(
-               y_test,
-               predictions,
-               target_names = ["No churn", "Churn"]
-           ))
-           file.write("\n")
+    with open(path, "w") as file:
+        for name, model in models.items():
+            predictions = model.predict(X_test)
+            file.write(" ----- " + name + " -----\n" )
+            file.write(classification_report(
+                y_test,
+                predictions,
+                target_names = ["No churn", "Churn"]
+            ))
+            file.write("\n")
 
-def plot_confusion_matrices(models, X_test,y_test, path):
+def plot_confusion_matrices(models, X_test, y_test, path):
     # One confusion matrix for each model, side by side for all three models
-    fig, axes = plt.subplots(1,3, figsize=(15, 4))
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
     for ax, (name, model) in zip(axes, models.items()):
         ConfusionMatrixDisplay.from_estimator(
             model, X_test, y_test, display_labels=["No churn", "Churn"], cmap="Blues", ax=ax
@@ -51,7 +51,7 @@ def plot_confusion_matrices(models, X_test,y_test, path):
     plt.close()
 
 def plot_roc_curves(models, X_test, y_test, path):
-    # ROC curves of all models in one graphs
+    # ROC curves of all models in one graph
     fig, ax = plt.subplots(figsize=(6, 5))
     for name, model in models.items():
         RocCurveDisplay.from_estimator(model, X_test, y_test, name=name, ax=ax)
@@ -65,8 +65,8 @@ def plot_roc_curves(models, X_test, y_test, path):
 def plot_metric_comparison(results, path):
     # Bar chart that compares the metrics of the tuned models
     metrics = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
-    results.set_index("Model")[metrics].plot(kind="bar", figsize=(9,5))
-    plt.title("Tuned Model comparison on Test Data")
+    results.set_index("Model")[metrics].plot(kind="bar", figsize=(9, 5))
+    plt.title("Tuned Model Comparison on Test Data")
     plt.ylabel("Score")
     plt.ylim(0,1)
     plt.xticks(rotation=0)
@@ -75,7 +75,7 @@ def plot_metric_comparison(results, path):
     plt.close()
 
 def plot_feature_importance(tuned_forest, path, csv_path):
-    # Show the 10 most important feature of the Random Forest and save the top 15 in a csv file
+    # Show the 10 most important features of the Random Forest and save the top 15 in a csv file
     best_pipeline = tuned_forest.best_estimator_
     feature_names = best_pipeline.named_steps["prep"].get_feature_names_out()
     importances = best_pipeline.named_steps["model"].feature_importances_

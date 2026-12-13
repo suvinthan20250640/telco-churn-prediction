@@ -1,4 +1,4 @@
-# This files loads the raw Telco data and cleans it.
+# This file loads the raw Telco data and cleans it.
 
 import pandas as pd
 
@@ -6,7 +6,7 @@ RAW_PATH = "data/raw/WA_Fn-UseC_-Telco-Customer-Churn.csv"
 CLEAN_PATH = "data/processed/telco_clean.csv"
 
 def load_data(path):
-    #Read the csv file. stop with a clear message if the file is missing.
+    # Read the CSV file. stop with a clear message if the file is missing.
     try:
         df = pd.read_csv(path)
     except FileNotFoundError:
@@ -22,17 +22,17 @@ def load_data(path):
     return df
 
 def clean_data(df):
-    # Work on copy so the raw data is never changed
+    # Work on a copy so the raw data is never changed
     df = df.copy()
 
     #Remove duplicate rows
     print("Duplicate rows:", df.duplicated().sum())
     df = df.drop_duplicates()
 
-    #CustomerID is only an ID number, it does not help to predict churn
+    # CustomerID is only an ID number, it does not help to predict churn
     df = df.drop(columns=["customerID"])
 
-    #Convert TotalCharges from text to numeric values
+    # Convert TotalCharges from text to numeric values
     df["TotalCharges"] = pd.to_numeric(df["TotalCharges"], errors="coerce")
 
     # Find the rows where TotalCharges is missing, and the customers who just joined (tenure = 0)
@@ -44,17 +44,17 @@ def clean_data(df):
     # A new customer has not paid anything yet, so TotalCharges = 0 is correct for them
     df.loc[missing_total & new_customers, "TotalCharges"] = 0
 
-    #stop if other TotalCharges values are still missing
+    # Stop if other TotalCharges values are still missing
     other_missing = df["TotalCharges"].isna()
     if other_missing.sum() > 0:
         raise ValueError("TotalCharges is missing for " + str(other_missing.sum()) +
                          " customer(s) with tenure > 0. Please check the dataset." )
 
-    #Convert SeniorCitizen and churn into consistent category values.
+    # Convert SeniorCitizen and churn into consistent category values.
     df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes"})
     df["Churn"] = df["Churn"].map({"No": 0, "Yes": 1})
 
-    #check for any remaining missing values
+    # Check for any remaining missing values
     missing_counts = df.isna().sum()
     if missing_counts.sum() > 0:
         raise ValueError("There are still missing values after cleaning.\n" +

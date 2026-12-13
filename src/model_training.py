@@ -31,7 +31,7 @@ PARAM_GRIDS = {
     "KNN" : {
         "model__n_neighbors": [3,5,7,9,11,15,21,31,41],
         "model__weights": ["uniform", "distance"],
-        "model__p": [1,2], # 1 = Manhattan distance, 2 = Eculidean distance
+        "model__p": [1,2], # 1 = Manhattan distance, 2 = Euclidean distance
     },
     "Logistic Regression": {
         "model__C": [0.01, 0.1, 1, 10, 100],
@@ -53,7 +53,7 @@ def train_default_models(X_train, y_train):
     return models
 
 def tune_models(X_train, y_train):
-    # Find the best model setting using 5- fold cross validation
+    # Find the best model setting using 5-fold cross validation
     # Only training data is used for tuning
     # F1 score is used because the churn data is imbalanced
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)

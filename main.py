@@ -24,7 +24,7 @@ def main():
     df.to_csv(CLEAN_PATH, index=False)
     print("Cleaned data saved to", CLEAN_PATH)
 
-    # 2. split the data into training  and testing sets
+    # 2. split the data into training and testing sets
     X_train, X_test, y_train, y_test = split_data(df)
     print("Train size:", X_train.shape[0], " Test size:", X_test.shape[0])
     print("Churn rate in train: %.3f, in test: %.3f" %(y_train.mean(), y_test.mean()))
@@ -45,7 +45,7 @@ def main():
     print("\nTest results:")
     print(all_results.to_string(index=False))
 
-    # If a model always predict "No churn", it gets this accuracy.
+    # If a model always predicts "No churn", it gets this accuracy.
     # It helps us see that accuracy alone is not enough for imbalanced data.
     # This helps us compare the models with a simple baseline
     print("\nBaseline accuracy (always predict No churn): %.4f" %(1 - y_test.mean()))
@@ -61,13 +61,13 @@ def main():
     save_classification_reports(tuned_models, X_test, y_test,
                                 "results/classification_reports_tuned.txt")
 
-    # Save the best setting found for each tuned model
-    best_setting = pd.DataFrame(
-        [{"Model": name, "Best setting":str(search.best_params_), "Best CV F1": round(search.best_score_, 4)}
+    # Save the best settings found for each tuned model
+    best_settings = pd.DataFrame(
+        [{"Model": name, "Best settings":str(search.best_params_), "Best CV F1": round(search.best_score_, 4)}
          for name, search in tuned_models.items()]
     )
 
-    best_setting.to_csv("results/best_hyperparameter.csv", index=False)
+    best_settings.to_csv("results/best_hyperparameters.csv", index=False)
 
     # Create and save graphs to compare the model performance
     plot_confusion_matrices(tuned_models, X_test, y_test, "graphs/confusion_matrices.png")
