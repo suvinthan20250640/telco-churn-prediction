@@ -1,0 +1,16 @@
+Feature,Importance
+num__tenure,0.1351
+cat__Contract_Month-to-month,0.1136
+num__TotalCharges,0.0962
+num__MonthlyCharges,0.0753
+cat__Contract_Two year,0.0685
+cat__OnlineSecurity_No,0.0642
+cat__InternetService_Fiber optic,0.0479
+cat__TechSupport_No,0.0467
+cat__PaymentMethod_Electronic check,0.034
+cat__OnlineBackup_No,0.025
+cat__Contract_One year,0.0211
+cat__OnlineSecurity_Yes,0.0157
+cat__InternetService_DSL,0.0157
+cat__DeviceProtection_No,0.0121
+cat__PaperlessBilling_Yes,0.0115
