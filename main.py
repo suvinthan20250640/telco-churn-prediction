@@ -24,10 +24,10 @@ def main():
     df.to_csv(CLEAN_PATH, index=False)
     print("Cleaned data saved to", CLEAN_PATH)
 
-    # 2. spilit the data into training  and testing sets
+    # 2. split the data into training  and testing sets
     X_train, X_test, y_train, y_test = split_data(df)
     print("Train size:", X_train.shape[0], " Test size:", X_test.shape[0])
-    print("Churn rate in train: %3f, in test: %.3f" %(y_train.mean(), y_test.mean()))
+    print("Churn rate in train: %.3f, in test: %.3f" %(y_train.mean(), y_test.mean()))
 
     # 3. Train the models with default settings
     print("\nTraining default models...")
@@ -72,11 +72,11 @@ def main():
     # Create and save graphs to compare the model performance
     plot_confusion_matrices(tuned_models, X_test, y_test, "graphs/confusion_matrices.png")
     plot_roc_curves(tuned_models, X_test, y_test, "graphs/roc_curves.png")
-    plot_metric_comparison(tuned_results, "graphs/model_comparision.png")
+    plot_metric_comparison(tuned_results, "graphs/model_comparison.png")
     plot_feature_importance(tuned_models["Random Forest"], "graphs/rf_feature_importance.png",
                             "results/rf_feature_importance.csv")
 
-    # 7. Fairness check: does the best model work  well for different groups?
+    # 7. Fairness check: does the best model work equally well for different groups?
     print("\nFairness check for", best_name, "(test data):")
     check_fairness(tuned_models[best_name], X_test, y_test, ["gender", "SeniorCitizen"], "results/fairness_check.csv")
 
