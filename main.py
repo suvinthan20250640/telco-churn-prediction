@@ -50,11 +50,13 @@ def main():
     # This helps us compare the models with a simple baseline
     print("\nBaseline accuracy (always predict No churn): %.4f" %(1 - y_test.mean()))
 
-    # Find the best tuned model using F1 score (the same score we used for tuning)
-    best_row = tuned_results.loc[tuned_results["F1"].idxmax()]
-    best_name = best_row["Model"]
-    print("Best tuned model (highest F1): %s (F1 = %.4f, ROC-AUC = %.4f)" %
-          (best_name, best_row["F1"], best_row["ROC-AUC"]))
+    # Find the best tuned model using cross-validation F1 score
+    best_name = max(
+        tuned_models,
+        key=lambda name: tuned_models[name].best_score_
+    )
+    print("Best tuned model (highest CV F1): %s (CV F1 = %.4f)" %
+          (best_name, tuned_models[best_name].best_score_))
 
     # 6. Save the model results and evaluation graphs
     all_results.to_csv("results/model_results.csv", index=False)
