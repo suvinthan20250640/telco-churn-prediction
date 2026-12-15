@@ -68,8 +68,9 @@ def plot_metric_comparison(results, path):
     results.set_index("Model")[metrics].plot(kind="bar", figsize=(9, 5))
     plt.title("Tuned Model Comparison on Test Data")
     plt.ylabel("Score")
-    plt.ylim(0,1)
+    plt.ylim(0,1.2) # extra space at the top for legend
     plt.xticks(rotation=0)
+    plt.legend(loc="upper center", ncol=5)
     plt.tight_layout()
     plt.savefig(path)
     plt.close()
