@@ -85,7 +85,7 @@ telco-churn-prediction/
 5. **Train the default models** (`src/model_training.py`): the three models with their default settings.
 6. **Tune the models** (`src/model_training.py`): GridSearchCV with 5-fold stratified cross-validation, using the training data only. The score used for tuning is the F1 score of the churn class.
 7. **Test the models** (`src/model_evaluation.py`): both the default models and the tuned models are tested on the test data.
-8. **Find the best tuned model** by the highest F1 score.
+8. **Find the best tuned model** by the highest cross-validation F1 score.
 9. **Fairness check:** the best tuned model is checked for gender groups and senior citizen groups.
 10. **Save the results and graphs.**
 
